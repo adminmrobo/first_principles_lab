@@ -10,7 +10,9 @@
 
 ## 애니메이션 (HTML)
 
-- [anim/04_five_whys.html](./anim/04_five_whys.html) — 꼭지 4 '왜'를 다섯 번 묻기 (첫 시제품, 공통 틀: 재생·멈춤·이전·다음 버튼, 대사 상자, 단계 표시)
+- [anim/index.html](./anim/index.html) — 애니메이션 모음 (전체 지도 + 꼭지 1~16, 17편)
+- 공통 틀: 재생·멈춤·이전·다음 버튼, 대사 상자(하루·시아·모아), 단계 표시, 앞뒤 꼭지 이동
+- 만드는 방법: 장면 정의 `tools/episodes.py` → 생성 `tools/gen.py`, 목록 `tools/idx.py`
 
 ## 용도
 
