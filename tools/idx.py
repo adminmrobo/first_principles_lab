@@ -5,8 +5,8 @@ faces=json.load(open(os.path.join(os.path.dirname(__file__),'faces.json')))
 rows=''.join(f'<li><a href="./{e["file"]}"><span class="t">{e["title"]}</span><span class="s">{e["sub"]}</span></a></li>' for e in EPISODES)
 html=f'''<!DOCTYPE html>
 <html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>제1원리 사고로 문제 풀기 — 애니메이션 모음</title>
-<meta name="claude:search" content="제1원리 사고로 문제 풀기 강의의 꼭지별 픽셀풍 애니메이션 17편을 모은 목록 페이지. 전체 지도와 16개 꼭지로 이동할 수 있다. Five Whys, 이슈 트리, 페르미 추정, 사전 부검, AI 에이전트 활용.">
+<title>AI와 함께 키우는 사고력 — 애니메이션 모음</title>
+<meta name="claude:search" content="AI와 함께 키우는 사고력(제1원리 사고로 문제 풀기) 강의의 꼭지별 픽셀풍 애니메이션 17편을 모은 목록 페이지. 전체 지도와 16개 꼭지로 이동할 수 있다. Five Whys, 이슈 트리, 페르미 추정, 사전 부검, AI 에이전트 활용.">
 <meta name="color-scheme" content="light">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/galmuri@latest/dist/galmuri.css">
 <style>
@@ -24,7 +24,7 @@ li:first-child a{{background:#eef3ff;border-color:#2b59c3;box-shadow:4px 4px 0 #
 .t{{display:block;font-size:15px}}.s{{display:block;font-size:12px;color:#5a6172;margin-top:2px}}
 .foot{{font-size:11px;color:#9aa1b2;text-align:center;margin-top:18px}}
 </style></head><body><div class="wrap">
-<header><img src="{faces['haru_guide']}" alt="하루"><div><h1>제1원리 사고로 문제 풀기</h1><p>따라 하기에서 다시 짓기로 · 꼭지별 애니메이션 17편. 각 장면은 재생하거나 한 단계씩 넘겨 볼 수 있다.</p></div></header>
+<header><img src="{faces['haru_guide']}" alt="하루"><div><h1>AI와 함께 키우는 사고력</h1><p>따라 하기에서 다시 짓기로 · 제1원리 사고 · 꼭지별 애니메이션 17편. 각 장면은 재생하거나 한 단계씩 넘겨 볼 수 있다.</p></div></header>
 <ul>{rows}</ul>
 <div class="foot">안내 하루 · 인턴 시아 · 인턴 모아 &nbsp;|&nbsp; 글 · 안상선 ((주)M-Robo 대표)</div>
 </div></body></html>'''

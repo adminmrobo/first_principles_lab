@@ -121,7 +121,7 @@ PAGE = """<!DOCTYPE html>
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>@@title@@ — 제1원리 사고로 문제 풀기</title>
+<title>@@title@@ — AI와 함께 키우는 사고력</title>
 <meta name="claude:search" content="@@search@@">
 <meta name="color-scheme" content="light">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/galmuri@latest/dist/galmuri.css">
@@ -130,7 +130,7 @@ PAGE = """<!DOCTYPE html>
 </head>
 <body>
 <div class="wrap">
-  <div class="kicker"><a href="./index.html">제1원리 사고로 문제 풀기</a> · @@part@@</div>
+  <div class="kicker"><a href="./index.html">AI와 함께 키우는 사고력</a> · @@part@@</div>
   <h1>@@title@@</h1>
   <p class="sub">@@sub@@</p>
   <div class="stage" style="min-height:@@h@@px" aria-live="polite">
