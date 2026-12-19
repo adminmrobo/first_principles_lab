@@ -2,7 +2,8 @@ import sys; sys.path.insert(0,'.')
 from episodes import EPISODES
 import json, os
 faces=json.load(open(os.path.join(os.path.dirname(__file__),'faces.json')))
-rows=''.join(f'<li><a href="./{e["file"]}"><span class="t">{e["title"]}</span><span class="s">{e["sub"]}</span></a></li>' for e in EPISODES)
+extra={'04_five_whys.html':'<li><a href="./04_five_whys_v2.html" style="border-color:#e07b16;box-shadow:4px 4px 0 #e07b16"><span class="t">꼭지 4 · 새 시안 (v2) — 무대 위 인물·부별 색·효과</span><span class="s">지금 버전과 비교해 보는 시안. 마음에 들면 17편 모두 이 방식으로 바꾼다.</span></a></li>'}
+rows=''.join(f'<li><a href="./{e["file"]}"><span class="t">{e["title"]}</span><span class="s">{e["sub"]}</span></a></li>'+extra.get(e["file"],'') for e in EPISODES)
 html=f'''<!DOCTYPE html>
 <html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>AI와 함께 키우는 사고력 — 애니메이션 모음</title>
