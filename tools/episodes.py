@@ -20,10 +20,10 @@ pt = {n: (x, y) for n, _, _, x, y in ST}
 def seg(ns):
     return ' '.join(f'{pt[n][0]},{pt[n][1]}' for n in ns)
 stations = '\n'.join(
-    f'<a class="st" id="st{n}" href="./{f}" style="left:{x}%;top:{y}%"><span class="no">{n}</span><span class="nm">{nm}</span></a>'
+    f'<a class="st" id="st{n}" href="./{f}" style="left:{x}%;top:{y}%"><span class="sn">{n}</span><span class="nm">{nm}</span></a>'
     for n, nm, f, x, y in ST)
 EPISODES.append(dict(
-    file='00_map.html', title='전체 지도 — 16개 정거장', part='한눈에 보기', h=640,
+    file='00_map.html', title='전체 지도 — 16개 정거장', part='한눈에 보기', h=640, cast=[],
     sub='하루와 함께 1부에서 4부까지 걸어가 보자. 정거장을 누르면 그 꼭지로 간다.',
     search='제1원리 사고 16개 꼭지를 지도 위 정거장으로 보여 주는 픽셀풍 안내 애니메이션. 안내 캐릭터가 출발 마을, 도구 상자, 공방, 전망대 구역을 차례로 걸어가며 정거장마다 확인 표시를 붙인다. 목차, 로드맵, 학습 지도.',
     extra_faces=['haru_cheer'],
@@ -36,10 +36,10 @@ EPISODES.append(dict(
 .base{stroke:#b9c0d0;stroke-width:4;stroke-dasharray:6 6}
 .lit{stroke:var(--blue);stroke-width:5}
 .st{position:absolute;transform:translate(-50%,-50%);display:flex;flex-direction:column;align-items:center;text-decoration:none;color:var(--ink);z-index:2}
-.st .no{position:relative;width:30px;height:30px;display:flex;align-items:center;justify-content:center;background:#fff;border:3px solid var(--ink);box-shadow:3px 3px 0 var(--ink);font-size:13px}
+.st .sn{position:relative;width:30px;height:30px;display:flex;align-items:center;justify-content:center;background:#fff;border:3px solid var(--ink);box-shadow:3px 3px 0 var(--ink);font-size:13px}
 .st .nm{font-size:10px;margin-top:3px;background:rgba(255,255,255,.85);padding:0 3px;white-space:nowrap}
-.st.done .no{background:var(--blue);color:#fff}
- .st.done .no::after{content:"✔";position:absolute;right:-12px;top:-12px;font-size:10px;background:var(--green);color:#fff;border:2px solid var(--ink);padding:0 2px}
+.st.done .sn{background:var(--blue);color:#fff}
+ .st.done .sn::after{content:"✔";position:absolute;right:-12px;top:-12px;font-size:10px;background:var(--green);color:#fff;border:2px solid var(--ink);padding:0 2px}
 #tok{position:absolute;width:46px;height:46px;border:3px solid var(--ink);background:#fff;transform:translate(-50%,-115%);z-index:4}
 #ws{margin:12px auto 0;width:88%}
 ''',
@@ -209,12 +209,12 @@ EPISODES.append(dict(
   <div class="lk hidden" id="l1"><div class="down"><i></i><b></b></div><span class="why">왜?</span></div>
   <div class="box w80 hidden" id="b1">안건이 너무 많다</div>
   <div class="lk hidden" id="l2" style="height:70px"><div class="down" style="height:70px"><i style="height:50px"></i><b></b></div><span class="why">왜?</span>
-    <div class="side hidden" id="side">다들 말이 길다<span class="stamp hidden" id="stamp">사람 탓</span></div></div>
+    <div class="side hidden" id="side">다들 말이 길다<span class="stamp slam hidden" id="stamp">사람 탓</span></div></div>
   <div class="box w80 hidden" id="b2">회의 중에 자료를 처음 본다</div>
   <div class="lk hidden" id="l3"><div class="down"><i></i><b></b></div><span class="why">왜?</span></div>
   <div class="box w80 hidden" id="b3">자료가 회의 직전에 올라온다</div>
   <div class="lk hidden" id="l4"><div class="down"><i></i><b></b></div><span class="why">왜?</span></div>
-  <div class="box gold w80 hidden" id="b4">자료 마감일이 정해져 있지 않다<span class="badge hidden" id="bd">직접 바꿀 수 있다!</span></div>
+  <div class="box gold w80 hidden" id="b4">자료 마감일이 정해져 있지 않다<span class="badge hidden" id="bd">직접 바꿀 수 있다!</span><span class="spark hidden" id="k1" style="left:-12px;top:-10px"></span><span class="spark hidden" id="k2" style="right:-14px;bottom:-8px;animation-delay:.3s"></span><span class="spark hidden" id="k3" style="left:40%;bottom:-16px;animation-delay:.6s"></span></div>
   <div class="down g hidden" id="l5"><i></i><b></b></div>
   <div class="box green w80 hidden" id="b5"><span class="tag" style="color:var(--green)">해결</span><b>자료 마감 = 금요일 오후 5시</b></div>
   <div class="rule hidden" id="rule">한 줄 규칙 · <b>직접 바꿀 수 있는 것</b>이 나오면 멈춘다</div>
@@ -223,12 +223,12 @@ EPISODES.append(dict(
     steps=[
         dict(who='haru', face='haru_guide', counter='왜? × 0', text="월요일 회의가 매주 30분씩 늦게 끝나요. '왜?'를 물으면서 한 단계씩 내려가 볼게요."),
         dict(who='sia', face='sia_think', counter='왜? × 1', show=['l1', 'b1'], text='안건이 너무 많아서 그런 거 아닐까요?'),
-        dict(who='sia', face='sia_sheep', counter='왜? × 2', show=['l2', 'side', 'stamp'], text='그럼 안건이 왜 많냐면… 음, 다들 말이 길어서요?'),
-        dict(who='haru', face='haru_explain', cls=[['side', 'dim']], text='그건 사람 탓이에요. 사람 탓에서 멈추면 바꿀 게 없어요. 같은 질문을 한 번 더 해 봐요.'),
+        dict(who='sia', face='sia_sheep', counter='왜? × 2', show=['l2', 'side', 'stamp'], fx=['shake'], pose={'sia': 'sia_doubt'}, text='그럼 안건이 왜 많냐면… 음, 다들 말이 길어서요?'),
+        dict(who='haru', face='haru_explain', cls=[['side', 'dim']], pose={'sia': 'sia_sad'}, text='그건 사람 탓이에요. 사람 탓에서 멈추면 바꿀 게 없어요. 같은 질문을 한 번 더 해 봐요.'),
         dict(who='moa', face='moa_think', show=['b2'], text='회의 중에 자료를 처음 봐서, 설명부터 하느라 길어지는 것 같아요.'),
         dict(who='moa', face='moa_explain', counter='왜? × 3', show=['l3', 'b3'], text='왜 처음 보냐면… 자료가 회의 직전에야 올라오거든요.'),
-        dict(who='moa', face='moa_proud', counter='왜? × 4', show=['l4', 'b4', 'bd'], cls=[['b4', 'glow']], text='왜 직전에 올라오냐면, 자료 마감일이 아예 정해져 있지 않아요!'),
-        dict(who='haru', face='haru_ok', show=['l5', 'b5', 'rule'], text='이건 우리가 직접 바꿀 수 있어요. 자료 마감을 금요일 오후 5시로 정하면 끝!'),
+        dict(who='moa', face='moa_proud', counter='왜? × 4', show=['l4', 'b4', 'bd', 'k1', 'k2', 'k3'], cls=[['b4', 'glow'], ['b4', 'zoom'], ['b4', 'keep']], fx=['focus'], pose={'sia': 'sia_cheer'}, text='왜 직전에 올라오냐면, 자료 마감일이 아예 정해져 있지 않아요!'),
+        dict(who='haru', face='haru_ok', show=['l5', 'b5', 'rule'], rm=[['b4', 'zoom']], text='이건 우리가 직접 바꿀 수 있어요. 자료 마감을 금요일 오후 5시로 정하면 끝!'),
     ]))
 
 # ------------------------------------------------------------ 05 소크라테스식 질문
@@ -399,7 +399,7 @@ EPISODES.append(dict(
         dict(who='haru', face='haru_guide', text='구매 결재를 받으려면 도장이 세 번 필요해요. 하나 받는 데 하루씩 걸리고요.'),
         dict(who='sia', face='sia_think', text='원래 그렇게 하는 거 아니에요? 다들 그렇게 하던데요.'),
         dict(who='moa', face='moa_think', show=['r1', 'r2', 'r3'], text='도장마다 누가, 언제, 왜 정했는지 물어봤어요.'),
-        dict(who='haru', face='haru_explain', cls=[['s2', 'dim'], ['s3', 'dim'], ['s1', 'ok'], ['s2', 'no'], ['s3', 'no']],
+        dict(who='haru', face='haru_explain', fx=['shake'], cls=[['s2', 'dim'], ['s3', 'dim'], ['s1', 'ok'], ['s2', 'no'], ['s3', 'no']],
              text='팀장 도장은 지금도 이유가 있어요. 나머지 둘은 이유가 사라졌거나 다른 장치와 겹쳐요.'),
         dict(who='moa', face='moa_proud', show=['d1', 'res'], text='도장 하나에 전산 확인. 사흘 걸리던 결재가 하루로 줄어요!'),
         dict(who='haru', face='haru_ok', show=['rule'], text='이유가 사라지면, 규칙도 사라질 수 있어요.'),
@@ -490,7 +490,7 @@ EPISODES.append(dict(
 ''',
     steps=[
         dict(who='haru', face='haru_guide', text='아메리카노 한 잔 4,500원. 어디에 돈이 들어가는지 쪼개 봤어요.'),
-        dict(who='moa', face='moa_explain', style=[[i, s1] for i, _, _, s1, _ in blocks], text='흩어진 숫자를 바닥에 나란히 놓아 볼게요.'),
+        dict(who='moa', face='moa_explain', fx=['shake'], style=[[i, s1] for i, _, _, s1, _ in blocks], text='흩어진 숫자를 바닥에 나란히 놓아 볼게요.'),
         dict(who='haru', face='haru_think', cls=[['k3', 'glow'], ['k4', 'glow']], text='가장 큰 건 원두가 아니라 임대료와 인건비네요.'),
         dict(who='moa', face='moa_proud', show=['k3n', 'nw'], rm=[['k3', 'glow']], style=[[i, s2] for i, _, _, _, s2 in blocks],
              text='그럼 큰 매장 대신 테이크아웃 전용 작은 매장으로! 임대료 몫이 확 줄어요.'),
@@ -605,7 +605,7 @@ EPISODES.append(dict(
         dict(who='sia', face='sia_explain', show=['ai'], text='AI한테 "배달을 시작하면 우리가 기대는 가정을 다 적어 줘"라고 했어요.'),
         dict(who='sia', face='sia_joy', show=[i for i, *_ in cards], text='와, 순식간에 여섯 개! 다 그럴듯해요.'),
         dict(who='moa', face='moa_think', show=['c1s', 'c2s'], cls=[['c1', 'ok'], ['c2', 'ok']], text='하나씩 확인해 볼게. 이 두 개는 주문 데이터랑 견적서로 확인됐어.'),
-        dict(who='moa', face='moa_explain', show=['c3s', 'c4s', 'c5s', 'c6s'], cls=[[i, 'no'] for i in ('c3', 'c4', 'c5', 'c6')],
+        dict(who='moa', face='moa_explain', fx=['shake'], show=['c3s', 'c4s', 'c5s', 'c6s'], cls=[[i, 'no'] for i in ('c3', 'c4', 'c5', 'c6')],
              text='나머지는 근거가 없거나, 확인해 보니 틀렸어. AI는 가정도 사실처럼 말하거든.'),
         dict(who='haru', face='haru_ok', counter='사실 2 · 가정 4', show=['tl', 'rule'], text='AI는 많이 뽑는 데 강하고, 확인은 사람 몫이에요. 그 확인이 이 수업의 과제예요.'),
     ]))
