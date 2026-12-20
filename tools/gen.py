@@ -241,28 +241,36 @@ const POSES = @@poses@@;
 </html>
 """
 
-order = [e['file'] for e in EPISODES]
-titles = {e['file']: e['title'] for e in EPISODES}
-for idx, e in enumerate(EPISODES):
-    cast = e.get('cast', CAST)
-    poses = stage_poses(e['steps']) if cast else [{} for _ in e['steps']]
-    used_spr = sorted({v for p in poses for c, v in p.items() if c in cast})
-    imgs = {k: FACES[k] for k in e.get('extra_faces', [])}
-    casthtml = ''.join(f'<div class="pp" id="p_{c}" style="left:{POS[c]}%"><img id="i_{c}" alt="{WHO[c].split(" ")[0]}"><span class="nm">{WHO[c].split(" ")[0]}</span></div>' for c in cast)
-    c1, c2, c3 = part_colors(e['part'])
-    prev = f'<a href="./{order[idx-1]}">◀ {titles[order[idx-1]]}</a>' if idx > 0 else '<span></span>'
-    nxt = f'<a href="./{order[idx+1]}">{titles[order[idx+1]]} ▶</a>' if idx < len(order)-1 else '<span></span>'
-    js = (JS.replace('__WHO__', json.dumps(WHO, ensure_ascii=False)).replace('__POS__', json.dumps(POS))
-            .replace('__CAST__', json.dumps(cast)).replace('__SPEED__', str(e.get('speed', 4000))))
-    vals = dict(title=e['title'], search=e['search'], part=e['part'], sub=e['sub'], h=str(e.get('h', 520) - 60),
-                prev=prev, next=nxt, c1=c1, c2=c2, c3=c3, notail='' if cast else ' notail', nofloor='' if cast else ' none',
-                cast=casthtml, extra=e.get('css', ''), css=CSS, stage=e['stage'], imgs=json.dumps(imgs),
-                spr=json.dumps({k: SPR[k] for k in used_spr}), steps=json.dumps(e['steps'], ensure_ascii=False),
-                poses=json.dumps(poses), js=js)
-    html = PAGE
-    for k in ['title', 'search', 'part', 'sub', 'h', 'prev', 'next', 'c1', 'c2', 'c3', 'notail', 'nofloor', 'cast', 'extra', 'css', 'stage', 'imgs', 'spr', 'steps', 'poses', 'js']:
-        html = html.replace('@@' + k + '@@', vals[k])
-    for bad in ['\uc0ac\ub2e4\ub9ac', '\uad00\ud1b5', '\uce78']:
-        assert bad not in html, (e['file'], bad)
-    open(os.path.join(OUT, e['file']), 'w', encoding='utf-8').write(html)
-    print('wrote', e['file'], len(html) // 1024, 'KB')
+PXFIX = open(os.path.join(HERE, 'px_fix.html'), encoding='utf-8').read()  # 그림 픽셀 깨짐 보정 (ahnboat 공통)
+
+def main():
+  order = [e['file'] for e in EPISODES]
+  titles = {e['file']: e['title'] for e in EPISODES}
+  for idx, e in enumerate(EPISODES):
+      cast = e.get('cast', CAST)
+      poses = stage_poses(e['steps']) if cast else [{} for _ in e['steps']]
+      used_spr = sorted({v for p in poses for c, v in p.items() if c in cast})
+      imgs = {k: FACES[k] for k in e.get('extra_faces', [])}
+      casthtml = ''.join(f'<div class="pp" id="p_{c}" style="left:{POS[c]}%"><img id="i_{c}" alt="{WHO[c].split(" ")[0]}"><span class="nm">{WHO[c].split(" ")[0]}</span></div>' for c in cast)
+      c1, c2, c3 = part_colors(e['part'])
+      prev = f'<a href="./{order[idx-1]}">◀ {titles[order[idx-1]]}</a>' if idx > 0 else '<span></span>'
+      nxt = f'<a href="./{order[idx+1]}">{titles[order[idx+1]]} ▶</a>' if idx < len(order)-1 else '<span></span>'
+      js = (JS.replace('__WHO__', json.dumps(WHO, ensure_ascii=False)).replace('__POS__', json.dumps(POS))
+              .replace('__CAST__', json.dumps(cast)).replace('__SPEED__', str(e.get('speed', 4000))))
+      vals = dict(title=e['title'], search=e['search'], part=e['part'], sub=e['sub'], h=str(e.get('h', 520) - 60),
+                  prev=prev, next=nxt, c1=c1, c2=c2, c3=c3, notail='' if cast else ' notail', nofloor='' if cast else ' none',
+                  cast=casthtml, extra=e.get('css', ''), css=CSS, stage=e['stage'], imgs=json.dumps(imgs),
+                  spr=json.dumps({k: SPR[k] for k in used_spr}), steps=json.dumps(e['steps'], ensure_ascii=False),
+                  poses=json.dumps(poses), js=js)
+      html = PAGE
+      for k in ['title', 'search', 'part', 'sub', 'h', 'prev', 'next', 'c1', 'c2', 'c3', 'notail', 'nofloor', 'cast', 'extra', 'css', 'stage', 'imgs', 'spr', 'steps', 'poses', 'js']:
+          html = html.replace('@@' + k + '@@', vals[k])
+      for bad in ['\uc0ac\ub2e4\ub9ac', '\uad00\ud1b5', '\uce78']:
+          assert bad not in html, (e['file'], bad)
+      html = html.replace('</head>', PXFIX + '</head>', 1)
+      open(os.path.join(OUT, e['file']), 'w', encoding='utf-8').write(html)
+      print('wrote', e['file'], len(html) // 1024, 'KB')
+
+
+if __name__ == '__main__':
+    main()
